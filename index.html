@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amor da Minha Vida 💖</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ffb6c1 0%, #ff69b4 40%, #ffaec9 70%, #ffc0cb 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-family: 'Georgia', serif; overflow: hidden; position: relative;
+  }
+  .hearts-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+  .heart-float { position: absolute; opacity: 0.25; animation: floatUp linear infinite; color: #c0106a; }
+  @keyframes floatUp {
+    0%   { transform: translateY(110vh) rotate(0deg); opacity: 0.2; }
+    50%  { opacity: 0.35; }
+    100% { transform: translateY(-10vh) rotate(20deg); opacity: 0; }
+  }
+  .main-card {
+    position: relative; z-index: 2;
+    background: rgba(255,255,255,0.82); border-radius: 32px;
+    padding: 3rem 3.5rem; max-width: 540px; width: 90%; text-align: center;
+    box-shadow: 0 8px 48px rgba(200,50,120,0.18); backdrop-filter: blur(4px);
+  }
+  .big-heart { font-size: 64px; animation: pulse 1.4s ease-in-out infinite; display: block; margin-bottom: 1rem; }
+  @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+  .title { font-size: 1.1rem; color: #b5246e; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.5rem; font-style: italic; }
+  .question { font-size: 1.65rem; color: #7a0a45; font-weight: bold; line-height: 1.4; margin: 1.2rem 0 2rem; }
+  .buttons { display: flex; justify-content: center; }
+  .btn-sim {
+    background: #ffffff; color: #ff0000;
+    border: 2.5px solid #ff0000; border-radius: 50px;
+    padding: 0.85rem 2.8rem; font-size: 1.2rem;
+    font-family: 'Georgia', serif; font-weight: bold;
+    cursor: pointer; transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 4px 18px rgba(255,0,0,0.25); letter-spacing: 0.04em;
+  }
+  .btn-sim:hover { transform: scale(1.08); box-shadow: 0 6px 28px rgba(255,0,0,0.4); }
+  .btn-nao {
+    background: #ffffff; color: #cc0000;
+    border: 2.5px solid #cc0000; border-radius: 50px;
+    padding: 0.8rem 2.2rem; font-size: 1.15rem;
+    font-family: 'Georgia', serif; font-weight: bold;
+    cursor: pointer; position: fixed; z-index: 999;
+    letter-spacing: 0.04em; white-space: nowrap; user-select: none;
+    box-shadow: 0 3px 12px rgba(200,0,0,0.2);
+    transition: none;
+  }
+  #love-page {
+    display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(135deg, #ffb6c1, #ff69b4 45%, #ffaec9 80%, #ffc0cb);
+    z-index: 100; align-items: center; justify-content: center;
+    flex-direction: column; animation: fadeIn 0.8s ease;
+  }
+  @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+  #love-page.show { display: flex; }
+  .love-card {
+    background: rgba(255,255,255,0.88); border-radius: 32px;
+    padding: 3rem 3.5rem; max-width: 560px; width: 90%;
+    text-align: center; box-shadow: 0 8px 48px rgba(200,50,120,0.2);
+  }
+  .love-hearts { font-size: 52px; margin-bottom: 1.2rem; animation: pulse 1.2s ease-in-out infinite; display: block; }
+  .love-title { font-size: 2rem; color: #7a0a45; font-weight: bold; margin-bottom: 1.2rem; }
+  .love-text { font-size: 1.2rem; color: #9a1060; line-height: 1.8; font-style: italic; }
+  .love-text strong { color: #c0106a; font-style: normal; }
+</style>
+</head>
+<body>
+<div class="hearts-bg" id="heartsBg"></div>
+<div class="main-card" id="main-page">
+  <span class="big-heart">💖</span>
+  <p class="title">Uma pergunta especial</p>
+  <p class="question">Você quer ser para sempre o amor da minha vida?</p>
+  <div class="buttons">
+    <button class="btn-sim" onclick="goToLove()">Sim 💕</button>
+  </div>
+</div>
+<button class="btn-nao" id="btnNao">Não</button>
+<div id="love-page">
+  <div class="love-card">
+    <span class="love-hearts">💗💕💖</span>
+    <p class="love-title">Eu te amo mais que tudo nesse mundo!</p>
+    <p class="love-text">
+      Você é a coisa mais linda que aconteceu na minha vida.<br><br>
+      Cada dia ao seu lado é um presente que eu não merecia, mas que guardarei para sempre no meu coração.<br><br>
+      Você me faz querer ser uma pessoa melhor, me faz sorrir sem motivo e me faz sentir que tudo vale a pena.<br><br>
+      <strong>Te amo hoje, amanhã e por toda a eternidade. 🌸</strong>
+    </p>
+  </div>
+</div>
+<script>
+  const bg = document.getElementById('heartsBg');
+  const symbols = ['❤','💕','💗','💓','💞','🌸','✨'];
+  for (let i = 0; i < 28; i++) {
+    const el = document.createElement('span');
+    el.className = 'heart-float';
+    el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.fontSize = (14 + Math.random() * 22) + 'px';
+    el.style.animationDuration = (6 + Math.random() * 10) + 's';
+    el.style.animationDelay = (Math.random() * 10) + 's';
+    bg.appendChild(el);
+  }
+
+  const btnNao = document.getElementById('btnNao');
+
+  function randomPos() {
+    const bw = btnNao.offsetWidth;
+    const bh = btnNao.offsetHeight;
+    const x = Math.random() * (window.innerWidth - bw);
+    const y = Math.random() * (window.innerHeight - bh);
+    return { x, y };
+  }
+
+  const init = randomPos();
+  btnNao.style.left = init.x + 'px';
+  btnNao.style.top = init.y + 'px';
+
+  function flee(cx, cy) {
+    const rect = btnNao.getBoundingClientRect();
+    const bx = rect.left + rect.width / 2;
+    const by = rect.top + rect.height / 2;
+    const dist = Math.hypot(cx - bx, cy - by);
+    if (dist < 120) {
+      const p = randomPos();
+      btnNao.style.left = p.x + 'px';
+      btnNao.style.top = p.y + 'px';
+    }
+  }
+
+  document.addEventListener('mousemove', e => flee(e.clientX, e.clientY));
+  document.addEventListener('touchmove', e => {
+    e.preventDefault();
+    flee(e.touches[0].clientX, e.touches[0].clientY);
+  }, { passive: false });
+
+  function goToLove() { document.getElementById('love-page').classList.add('show'); }
+</script>
+</body>
+</html>
+
